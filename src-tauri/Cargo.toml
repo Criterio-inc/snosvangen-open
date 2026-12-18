@@ -1,0 +1,29 @@
+[package]
+name = "snosvangen"
+version = "1.0.0"
+description = "Snösvängen: ploga en snöig svensk småort"
+authors = ["Pär Levander"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "snosvangen_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.6.2", features = [] }
+
+[dependencies]
+tauri = { version = "2.11.2", features = [] }
+
+# Xcode 27:s strip lämnar Rusts makrobibliotek (proc-macro-dylibbar) med en
+# feljusterad LINKEDIT-tabell som dyld vägrar ladda. Strippa därför inte.
+[profile.release]
+strip = false
+
+[profile.release.build-override]
+strip = false
+
+# iOS: läs telefonens värmeläge, för mätning av bildfrekvensen
+[target.'cfg(target_os = "ios")'.dependencies]
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSProcessInfo"] }

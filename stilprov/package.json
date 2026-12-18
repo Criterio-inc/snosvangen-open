@@ -1,0 +1,13 @@
+{
+  "name": "snosvangen-stilprov",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shoot": "node shoot.mjs",
+    "ark": "node ark.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^23.11.1",
+    "three": "^0.185.0"
+  }
+}

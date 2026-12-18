@@ -1,0 +1,4 @@
+target/
+# gen/apple är iOS-projektet och ska med; scheman och android byggs om
+gen/schemas/
+gen/android/

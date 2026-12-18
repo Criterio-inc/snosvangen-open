@@ -1,0 +1,26 @@
+{
+  "name": "snosvangen",
+  "private": true,
+  "version": "1.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5186 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --port 5186 --strictPort",
+    "test": "node scripts/sim-test.mjs",
+    "bench": "node scripts/bench.mjs",
+    "shot": "node scripts/shot.mjs",
+    "tauri": "tauri",
+    "app": "tauri build --target universal-apple-darwin",
+    "release": "./scripts/release.sh"
+  },
+  "dependencies": {
+    "three": "^0.185.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.2",
+    "puppeteer-core": "^23.11.1",
+    "vite": "^8.2.0"
+  },
+  "license": "MIT"
+}

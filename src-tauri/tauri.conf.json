@@ -1,0 +1,57 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Snösvängen",
+  "version": "1.1.0",
+  "identifier": "se.criteroconsulting.snosvangen",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5186",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Snösvängen",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 900,
+        "minHeight": 560,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "backgroundColor": "#1b2a4a"
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "category": "public.app-category.simulation-games",
+    "copyright": "© 2026 Pär Levander",
+    "shortDescription": "Ploga Snöby innan orten vaknar",
+    "macOS": {
+      "hardenedRuntime": true,
+      "minimumSystemVersion": "13.3"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "iOS": {
+      "developmentTeam": "WL6ZD4WW5B",
+      "minimumSystemVersion": "16.0",
+      "bundleVersion": "2"
+    }
+  }
+}
